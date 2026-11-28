@@ -37,6 +37,8 @@ class Stamp(Entity):
             self.surf = pygame.image.load("./assets/stamp_paper.png")
         elif self.drawer[0].stamped and not self.drawer[0].signed:
             self.surf = pygame.image.load("./assets/stamp_stamped.png")
+        elif not self.drawer[0].stamped and self.drawer[0].signed:
+            self.surf = pygame.image.load("./assets/stamp_signed.png")
         elif self.drawer[0].stamped and self.drawer[0].signed:
             self.surf = pygame.image.load("./assets/stamp_both.png")
 

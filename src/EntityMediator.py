@@ -81,6 +81,8 @@ class EntityMediator:
             client = ent2
             if len(player.hand) == 1:
                 if client.check_order(player.hand[0]):
+                    client.paper.printed = False
+                    client.surf = pygame.image.load("./assets/client_empty.png").convert()
                     player.empty_hand()
                     pygame.event.post(pygame.event.Event(DELIVERED))
             else:
@@ -101,9 +103,5 @@ class EntityMediator:
         # ============================================================
 
     @staticmethod
-    def verify_collision(entity_list: list[Entity]):
-        for i, entity in range(len(entity_list)):
-            entity1 = entity_list[i]
-            for j in range(i + 1, len(entity_list)):
-                entity2 = entity_list[j]
-                pass
+    def verify_collision():
+        pass

@@ -32,9 +32,11 @@ class Pen(Entity):
         if len(self.drawer) == 0:
             self.surf = pygame.image.load("./assets/pen.png")
         elif not self.drawer[0].signed and not self.drawer[0].stamped:
-            self.surf = pygame.image.load("./assets/pen_signed.png")
+            self.surf = pygame.image.load("./assets/pen_paper.png")
         elif self.drawer[0].signed and not self.drawer[0].stamped:
             self.surf = pygame.image.load("./assets/pen_signed.png")
+        elif not self.drawer[0].signed and self.drawer[0].stamped:
+            self.surf = pygame.image.load("./assets/pen_stamped.png")
         elif self.drawer[0].signed and self.drawer[0].stamped:
             self.surf = pygame.image.load("./assets/pen_both.png")
 

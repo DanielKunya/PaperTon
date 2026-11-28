@@ -1,4 +1,3 @@
-from src.Client import Client
 from src.Const import WIN_WIDTH, WIN_HEIGHT, TILE_SIZE
 from src.Hud import Hud
 from src.Pen import Pen
@@ -15,7 +14,7 @@ class EntityFactory:
         match name:
             case "player":
                 return Player("player", (WIN_WIDTH // 2, WIN_HEIGHT // 2))
-            case "room":
+            case s if s[0:5] == "level":
                 room = []
                 room_width: int = WIN_WIDTH // TILE_SIZE
                 room_height: int = WIN_HEIGHT // TILE_SIZE
@@ -85,10 +84,19 @@ class EntityFactory:
                         else:
                             room.append(Tile("out", position))
 
+
+                room.append(Tile(name,((WIN_WIDTH/2)-30, (WIN_HEIGHT/2)-30)))
                 room.append(Hud("hand", (TILE_SIZE * 4, (TILE_SIZE * 6) + 5)))
                 room.append(Hud("deliver", (TILE_SIZE * 10, (TILE_SIZE * 6) + 5)))
-
-
-
+                room.append(Tile("time_10", (TILE_SIZE * 5.5, (TILE_SIZE * 6) + 5)))
                 return room
+
+            case "menu":
+                menu = []
+                menu.append(Tile("title", (78, WIN_HEIGHT*0.3)))
+                menu.append(Tile("play_selected", (100, WIN_HEIGHT*0.5)))
+                menu.append(Tile("quit", (100, WIN_HEIGHT*0.6)))
+                return menu
+
+
         return None

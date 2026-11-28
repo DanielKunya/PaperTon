@@ -39,8 +39,8 @@ class Hud(Entity):
             if isinstance(self.deliver, Client):
                 paper = self.deliver.paper
 
-                if not paper.printed and not paper.signed and not paper.stamped:
-                    self.surf = pygame.image.load('./assets/deliver_paper.png')
+                if not paper.printed:
+                    self.surf = pygame.image.load('./assets/deliver.png')
                 elif paper.printed and not paper.signed and not paper.stamped:
                     self.surf = pygame.image.load('./assets/deliver_paper_printed.png')
                 elif paper.printed and paper.signed and not paper.stamped:

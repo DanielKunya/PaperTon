@@ -15,6 +15,11 @@ LEVEL = {
     "level2": 5,
     "level3": 10,
 }
+MAXTIME = {
+    "level1": 30,
+    "level2": 20,
+    "level3": 15,
+}
 
 # Colors
 COLOR_BLUE = (70, 183, 213)
@@ -27,3 +32,6 @@ STAMPED = pygame.event.custom_type()
 SIGNED = pygame.event.custom_type()
 GET_PAPER = pygame.event.custom_type()
 DELIVERED = pygame.event.custom_type()
+UPDATE_CLIENT = pygame.event.custom_type()
+WIN = pygame.event.custom_type()
+LOSE = pygame.event.custom_type()

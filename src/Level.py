@@ -1,13 +1,16 @@
+import random
 import sys
 import pygame
 from pygame import Rect
+
 from src.Client import Client
 from src.EntityMediator import EntityMediator
-from src.Const import WIN_WIDTH, WIN_HEIGHT, COLOR_BLUE, COLOR_WHITE, PRINTED, SIGNED, STAMPED, LEVEL, TILE_SIZE, \
-    DELIVERED
+from src.Const import WIN_WIDTH, WIN_HEIGHT, COLOR_BLUE, PRINTED, SIGNED, STAMPED, LEVEL, TILE_SIZE, \
+    DELIVERED, UPDATE_CLIENT, MAXTIME, WIN, LOSE
 from src.EntityFactory import EntityFactory
 from src.Hud import Hud
 from src.Player import Player
+from src.Result import Result
 
 
 class Level:
@@ -16,9 +19,13 @@ class Level:
         self.screen = screen
         self.name = name
         self.order_list = [Client("client", ((TILE_SIZE * 9) + 5, 0)) for _ in range(LEVEL[self.name])]
+        self.running = True
+
+        self.start_time = pygame.time.get_ticks()
+        self.time = 0
 
         self.entity_list = []
-        self.entity_list.extend(EntityFactory.create_entity("room"))
+        self.entity_list.extend(EntityFactory.create_entity(self.name))
         self.hud = [ent for ent in self.entity_list if isinstance(ent, Hud)]
 
         self.printer = next(ent for ent in self.entity_list if ent.name == "printer")
@@ -27,17 +34,24 @@ class Level:
         self.player = EntityFactory.create_entity("player")
         self.entity_list.append(self.player)
 
+        self.fade = False
+        self.alpha = 255
+
+        self.title = [e for e in self.entity_list if e.name == self.name]
+
         pygame.mixer.music.load(f"assets/sound/{self.name}_theme.mp3")
         pygame.mixer.music.set_volume(0.2)
         pygame.mixer.music.play(loops=-1)
 
     def run(self):
+        win = True
+
         clock = pygame.time.Clock()
-        solid_etities = [e for e in self.entity_list if not isinstance(e, Player) and not e.name[0:6] == "ground"]
-        while True:
+        solid_entities = [e for e in self.entity_list if not isinstance(e, Player) and not e.name[0:6] == "ground" and not e.name[0:5] == "level"]
+        while self.running:
             clock.tick(60)
 
-            #Update hud
+            #‘Update’ hud
             self.hud[1].update(deliver=self.order_list[0])
             if len(self.player.hand) > 0:
                 self.hud[0].update(hand=self.player.hand[0])
@@ -51,8 +65,26 @@ class Level:
             for ent in self.entity_list:
                 self.window.blit(source=ent.surf, dest=ent.rect)
                 ent.refresh_sprite()
+
+                # Atualiza o ‘sprite’ do cliente, janela vazia ou não
+                if ent.name == "client":
+                    if self.order_list[0].paper.printed:
+                        ent.surf = pygame.image.load('./assets/client.png').convert_alpha()
+                    else:
+                        ent.surf = pygame.image.load('./assets/client_empty.png').convert_alpha()
+                if ent.name[0:4] == "time":
+                    self.time = (pygame.time.get_ticks() - self.start_time) // 1000
+                    if self.time <= MAXTIME[self.name]:
+                        ent.surf = pygame.image.load(f'./assets/time_{10 - int(round(10*(self.time/MAXTIME[self.name]),0))}.png').convert_alpha()
+                    elif self.running:
+                        pygame.time.set_timer(LOSE,500, 1)
+                        ent.surf = pygame.image.load('./assets/time_0.png').convert_alpha()
+                        win = False
+                        self.running = False
+
+                # Realiza a movimentação das entidades
                 if ent.name == "player":
-                    ent.move(solid_etities)
+                    ent.move(solid_entities)
                 else:
                     ent.move()
 
@@ -95,15 +127,25 @@ class Level:
                 # Evento das Bancadas
                 if event.type == PRINTED:
                     self.printer.print()
-                    print("Imprimi")
                 if event.type == SIGNED:
                     self.pen.sign()
                 if event.type == STAMPED:
                     self.stamp.stamp()
                 if event.type == DELIVERED:
+                    self.start_time = pygame.time.get_ticks()
+                    pygame.time.set_timer(UPDATE_CLIENT, random.choice([1500, 2000]), loops=1)
+                if event.type == UPDATE_CLIENT:
                     self.order_list.pop(0)
                     if len(self.order_list) == 0:
-                        self.__init__(self.window, f"level{int(self.name[-1]) + 1}" ,self.screen)
+                        if self.name == "level3":
+                            pygame.mixer.music.stop()
+                            self.running = False
+                        else:
+                            self.printer.sfx_print.stop()
+                            self.__init__(self.window, f"level{int(self.name[-1]) + 1}" ,self.screen)
+                if event.type == WIN:
+                    self.running = False
+                    break
 
 
                 if event.type == pygame.QUIT:
@@ -111,6 +153,17 @@ class Level:
                     sys.exit()
             # ==================================================================================
 
+            if not self.fade:
+                self.alpha = max(0, self.alpha - 1)
+                self.title[0].surf.set_alpha(self.alpha)
+                if self.alpha == 0:
+                    self.fade = True
+
             scaled = pygame.transform.scale(self.window, self.screen.get_size())
             self.screen.blit(scaled, (0, 0))
             pygame.display.flip()
+
+        if win:
+            Result(self.window, self.screen, win)
+        else:
+            Result(self.window, self.screen, win)
