@@ -17,7 +17,7 @@ class EntityMediator:
 
         # Interação com a mesa
         # ==========================================================
-        if isinstance(ent1, Player) and ent2.name == "table":
+        if isinstance(ent1, Player) and ent2.name == "table_paper":
             if len(player.hand) > 0:
                 if not player.hand[0].printed:
                     player.get_paper(Paper())

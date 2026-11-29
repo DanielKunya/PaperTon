@@ -43,6 +43,8 @@ class EntityFactory:
                         elif j == 1:
                             if i == 5:
                                 room.append(Printer("printer", position))
+                            elif i ==  6:
+                                room.append(Tile("table_paper", position))
                             elif i == 7:
                                 room.append(Tile("tray", position))
                             elif i == 8:

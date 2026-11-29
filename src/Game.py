@@ -29,13 +29,15 @@ class Game:
             scaled = pygame.transform.scale(self.window, self.screen.get_size())
             self.screen.blit(scaled, (0, 0))
 
-            self.menu_text(30, "Space - Interact", (255, 255, 255),
-                           (20, self.screen.get_size()[1] - 100))
             self.menu_text(30, "←↑→↓ - Move", (255, 255, 255),
+                           (20, self.screen.get_size()[1] - 160))
+            self.menu_text(30, "Space - Interact", (255, 255, 255),
                            (20, self.screen.get_size()[1] - 130))
-            self.menu_text(30, "You can get paper anywhere on the table", (255, 255, 255),
+            self.menu_text(30, "Get papers on the table and fill the printer", (255, 255, 255),
+                           (20, self.screen.get_size()[1] - 100))
+            self.menu_text(30, "After printed, you can sign and stamp", (255, 255, 255),
                            (20, self.screen.get_size()[1] - 70))
-            self.menu_text(30, "Deliver paper to clients before the deliver you", (255, 255, 255),
+            self.menu_text(30, "Your goal is on the left bottom, deliver before time is over", (255, 255, 255),
                            (20, self.screen.get_size()[1] - 40))
 
             pygame.display.flip()

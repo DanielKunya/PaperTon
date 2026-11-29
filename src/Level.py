@@ -113,7 +113,7 @@ class Level:
                         collided = self.entity_list[vision.collidelist(self.entity_list)]
                         if collided.name == "printer":
                             EntityMediator.verify_interaction(self.player, self.printer)
-                        if collided.name == "table":
+                        if collided.name == "table_paper":
                             EntityMediator.verify_interaction(self.player, collided)
                         if collided.name == "pen":
                             EntityMediator.verify_interaction(self.player, self.pen)
@@ -138,10 +138,10 @@ class Level:
                     self.order_list.pop(0)
                     if len(self.order_list) == 0:
                         if self.name == "level3":
+                            self.printer.sfx_print.stop()
                             pygame.mixer.music.stop()
                             self.running = False
                         else:
-                            self.printer.sfx_print.stop()
                             self.__init__(self.window, f"level{int(self.name[-1]) + 1}" ,self.screen)
                 if event.type == WIN:
                     self.running = False
@@ -163,7 +163,10 @@ class Level:
             self.screen.blit(scaled, (0, 0))
             pygame.display.flip()
 
+        self.printer.sfx_print.stop()
+        pygame.mixer.music.stop()
         if win:
             Result(self.window, self.screen, win)
+
         else:
             Result(self.window, self.screen, win)

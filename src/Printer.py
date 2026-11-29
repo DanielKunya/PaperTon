@@ -15,7 +15,6 @@ class Printer(Entity):
 
 
     def fill(self, pack):
-        print("preenchi")
         self.drawer.extend(pack)
         inicio = max([pygame.time.get_ticks(), *self.timers[-1:]])
         self.timers.append(inicio + 3000)
