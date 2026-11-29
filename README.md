@@ -17,10 +17,10 @@
 <img width="356" height="150" alt="TextTiles" src="https://github.com/user-attachments/assets/67c150d2-abba-40da-bbaf-f304ed114df1" />
 
 ### Upscaling theory
-<img width="1280" height="720" alt="Upscaling (1)" src="https://github.com/user-attachments/assets/cb8c8096-289f-4b57-97a7-0a423dcfcf2a" />
+<img width="650" alt="Upscaling (1)" src="https://github.com/user-attachments/assets/cb8c8096-289f-4b57-97a7-0a423dcfcf2a" />
 
 ### Coding Pattern
-<img width="747" height="692" alt="Coding Pattern" src="https://github.com/user-attachments/assets/97c022a9-dfe9-49d8-9b65-e98e853e47a4" />
+<img width="650" alt="Coding Pattern" src="https://github.com/user-attachments/assets/97c022a9-dfe9-49d8-9b65-e98e853e47a4" />
 
 ## How to play:
 ### Compiled
@@ -37,8 +37,8 @@ Run it in your favorite IDE
 
 ## Concepts writing:
 ### Detailed map, and upgrade concept.
-<img width="1114" height="793" alt="image" src="https://github.com/user-attachments/assets/f3e8bc2b-44ef-4a5b-8f77-be6429f5c6da" />
+<img width="650" alt="image" src="https://github.com/user-attachments/assets/f3e8bc2b-44ef-4a5b-8f77-be6429f5c6da" />
 
 
 ### Folder searching and computer minigame.
-<img width="1087" height="468" alt="image" src="https://github.com/user-attachments/assets/590bde6e-6e06-4779-aa82-b8185f31540a" />
+<img width="650" alt="image" src="https://github.com/user-attachments/assets/590bde6e-6e06-4779-aa82-b8185f31540a" />
